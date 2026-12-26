@@ -364,6 +364,7 @@ import { ProviderSubagentBar } from "./chat/ProviderSubagentBar";
 import { getTriggerDisplayModelName } from "./chat/providerIconUtils";
 import { resolveScrollToEndClearance } from "./composerFooterLayout";
 import { ChatHeader } from "./chat/ChatHeader";
+import { AiQuotaThreadContextSync } from "./ascii-wallpapers/AiQuotaButton";
 import { useSideChat } from "./chat/useSideChat";
 import { sideThreadComposer, sideThreadKindOf } from "@t3tools/client-runtime/side-thread";
 import { useOpenSurfaceInMainView } from "../hooks/useOpenSurfaceInMainView";
@@ -3989,10 +3990,23 @@ export default function ChatView(props: ChatViewProps) {
   const content = (
     <div
       ref={setWorkspaceLayoutElement}
+      data-chat-root=""
       className="relative flex min-h-0 min-w-0 flex-1 overflow-hidden bg-background"
     >
       {embedded ? null : (
-        <DeviceSetupDialogHost threadKey={activeThreadKey} threadRef={activeThreadRef} />
+        <>
+          <DeviceSetupDialogHost threadKey={activeThreadKey} threadRef={activeThreadRef} />
+          <AiQuotaThreadContextSync
+            providerInstanceId={activeProviderInstanceId ? String(activeProviderInstanceId) : null}
+            providerDriver={selectedProvider ? String(selectedProvider) : null}
+            model={activeUsageModel}
+            usedTokens={activeContextWindow?.usedTokens ?? null}
+            maxTokens={activeContextWindow?.maxTokens ?? null}
+            inputTokens={activeContextWindow?.inputTokens ?? null}
+            cachedInputTokens={activeContextWindow?.cachedInputTokens ?? null}
+            outputTokens={activeContextWindow?.outputTokens ?? null}
+          />
+        </>
       )}
       {rightPanelControlsAtRoot && !embedded ? panelLayoutControls : null}
       <div
